@@ -26,12 +26,11 @@ h2 {
   background-position: 70% center;
 }
 .hero p { text-align: center; font-size: 20px; color: #bbb }
-.star {
+#stars {
   position: fixed;
-  width: 2px;
-  height: 2px;
-  background: white;
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  z-index: -1;
 }
 img { width: 100%; display: block; }
 section {
@@ -54,4 +53,5 @@ section:nth-child(odd) img { order: 2; }
   section:nth-child(odd) img { order: 0; }
 }
 
+[exit 255]
 [exit 255]

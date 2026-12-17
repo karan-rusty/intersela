@@ -1,20 +1,26 @@
+var canvas = document.getElementById("stars");
+var ctx = canvas.getContext("2d");
 var stars = [];
 
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
 for (var i = 0; i < 300; i++) {
-  var s = document.createElement("div");
-  s.className = "star";
-  s.x = Math.random() * window.innerWidth;
-  s.y = Math.random() * window.innerHeight;
-  s.style.left = s.x + "px";
-  s.style.top = s.y + "px";
-  document.body.appendChild(s);
-  stars.push(s);
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.2,
+  });
 }
 
 setInterval(function () {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "white";
   for (var i = 0; i < stars.length; i++) {
     stars[i].x = stars[i].x - 0.2;
-    if (stars[i].x < 0) stars[i].x = window.innerWidth;
-    stars[i].style.left = stars[i].x + "px";
+    if (stars[i].x < 0) stars[i].x = canvas.width;
+    ctx.beginPath();
+    ctx.arc(stars[i].x, stars[i].y, stars[i].r, 0, Math.PI * 2);
+    ctx.fill();
   }
 }, 16);
