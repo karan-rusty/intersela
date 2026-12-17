@@ -13,6 +13,10 @@ h1 {
   letter-spacing: 0.4em;
   padding-left: 0.4em;
   font-weight: 300;
+  animation: glow 6s ease-in-out infinite;
+}
+@Keyframes glow {
+  50% { text-shadow: 0 0 24px rgba(255, 255, 255, 0.6); }
 }
 h2 {
   font-weight: 300;
@@ -71,3 +75,8 @@ section:nth-child(odd) img { order: 2; }
 [exit 255]
 [exit 255]
 [exit 255]
+@media (prefers-reduced-motion: reduce) {
+  h1 { animation: none; }
+  .js section { opacity: 1; transform: none; transition: none; }
+  img { transition: none; }
+}

@@ -34,7 +34,9 @@ function draw() {
     ctx.arc(stars[i].x, stars[i].y, stars[i].r, 0, Math.PI * 2);
     ctx.fill();
   }
-  requestAnimationFrame(draw);
+  if (!matchMedia("(prefers-reduced-motion: reduce").matches) {
+    requestAnimationFrame(draw);
+  }
 }
 requestAnimationFrame(draw);
 
