@@ -11,7 +11,7 @@ function moveStar(star, width, speed = 0.2) {
   star.t += 0.02;
 }
 
-function rescale(stars, oldW, newW, newH) {
+function rescale(stars, oldW, oldH, newW, newH) {
   for (const s of stars) {
     s.x = (s.x * newW) / oldW;
     s.y = (s.y * newH) / oldH;
@@ -25,9 +25,11 @@ if (typeof document !== "undefined") {
   let stars = [];
 
   const resize = () => {
-    rescale(stars, canvas.width, canvas.height, innerWidth, innerHeight);
+    const oldW = canvas.width;
+    const oldH = canvas.height;
     canvas.width = innerWidth;
     canvas.height = innerHeight;
+    rescale(stars, oldW, oldH, canvas.width, canvas.height);
   };
   resize();
   addEventListener(("resize"), resize);
@@ -38,7 +40,7 @@ if (typeof document !== "undefined") {
     ctx.fillStyle = "white";
     for (const s of stars) {
       if (!still) moveStar(s, canvas.width);
-      ctx.globalAlpha = 0.5 + 0.5 * Math.sin(s, t);
+      ctx.globalAlpha = 0.5 + 0.5 * Math.sin(s.t);
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fill();
