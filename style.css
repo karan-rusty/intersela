@@ -68,6 +68,16 @@ section {
 }
 section:nth-child(odd) { grid-template-comumns: 2fr 3fr; }
 section:nth-child(odd) img { order: 2; }
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  border-top: 1px solid #222;
+}
+footer p { margin: 0; }
 @media (max-width: 700px) {
   section,
   section:nth-child(odd) {
