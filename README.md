@@ -10,7 +10,6 @@ Plain HTML, CSS, and JS. No framework and build step.
 clone the repo 
 cd repo
 ur brower index.html
-```
 
 ## Live website
 
