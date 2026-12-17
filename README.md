@@ -3,13 +3,7 @@
 A simple page for the movie Interstellar.
 Plain HTML, CSS, and JS. No framework and build step.
 
-## Run
-
-```
-```
-clone the repo 
-cd repo
-ur brower index.html
+I dont know css, html, little bit of js so had to learn all of that.
 
 ## Live website
 
