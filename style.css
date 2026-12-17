@@ -1,0 +1,28 @@
+body {
+  background: #000;
+  color: #e6e6e6;
+  font-family: Helvetica, Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+}
+h1 {
+  font-size: 80px;
+  text-align: center;
+  margin: 0;
+  padding-top: 40vh;
+  letter-spacing: 0.4em;
+  font-weight: 300;
+}
+h2 {
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hero {
+  height: 100vh;
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(https://image.tmdb.org/t/p/w1920/c6PNllNr6scbHpbrZlGdvldxZjX.jpg);
+  background-size: cover;
+}
+.hero p { text-align: center; font-size: 20px; color: #bbb }
+img { width: 100%; }
+section { padding: 50px; }
