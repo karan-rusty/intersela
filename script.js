@@ -37,3 +37,20 @@ function draw() {
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+
+document.documentElement.classList.add("js");
+
+var observer = new IntersectionObserver(
+  function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].isIntersecting) {
+        entries[i].target.classList.add("visible");
+        observer.unobserve(entries[i].target);
+      }
+    }
+  },
+  { threshold: 0.2 }
+);
+document.querySelectorAll("section").forEach(function (s) {
+  observer.observe(s);
+});
