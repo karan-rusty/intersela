@@ -2,8 +2,12 @@ var canvas = document.getElementById("stars");
 var ctx = canvas.getContext("2d");
 var stars = [];
 
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
 
 for (var i = 0; i < 300; i++) {
   stars.push({
